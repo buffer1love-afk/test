@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 分数区域 -->
+  <view class="score-panel">
+    <view class="score-item">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+    <view class="score-item">
+      <text class="score-label">最高分</text>
+      <text class="score-value best">{{bestScore}}</text>
+    </view>
+    <view class="score-item">
+      <text class="score-label">速度</text>
+      <text class="score-value">{{level}}</text>
+    </view>
+  </view>
+
+  <!-- 游戏画布 -->
+  <view class="canvas-wrapper"
+    bindtouchstart="onTouchStart"
+    bindtouchend="onTouchEnd">
+    <canvas
+      type="2d"
+      id="snakeCanvas"
+      class="game-canvas"
+      style="width: {{canvasSize}}px; height: {{canvasSize}}px;">
+    </canvas>
+
+    <!-- 开始/结束遮罩 -->
+    <view class="overlay" wx:if="{{showOverlay}}">
+      <block wx:if="{{gameOver}}">
+        <text class="overlay-title">游戏结束</text>
+        <text class="overlay-score">得分: {{score}}</text>
+        <view class="btn-restart" bindtap="startGame">再来一局</view>
+      </block>
+      <block wx:else>
+        <text class="overlay-title">贪吃蛇</text>
+        <text class="overlay-hint">滑动屏幕控制方向</text>
+        <view class="btn-restart" bindtap="startGame">开始游戏</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 方向控制按钮 -->
+  <view class="controls">
+    <view class="ctrl-row">
+      <view class="ctrl-btn" bindtap="ctrlUp">▲</view>
+    </view>
+    <view class="ctrl-row">
+      <view class="ctrl-btn" bindtap="ctrlLeft">◀</view>
+      <view class="ctrl-btn ctrl-center" bindtap="togglePause">
+        <text>{{paused ? '继续' : '暂停'}}</text>
+      </view>
+      <view class="ctrl-btn" bindtap="ctrlRight">▶</view>
+    </view>
+    <view class="ctrl-row">
+      <view class="ctrl-btn" bindtap="ctrlDown">▼</view>
+    </view>
+  </view>
+</view>
